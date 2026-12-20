@@ -1,37 +1,9 @@
+name: DotKey Build
 
-name: DotKey APK Build
-
-on:
-  workflow_dispatch:
+on: workflow_dispatch
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Extract ZIP
-        run: unzip -o Dotkey-4.0-source.zip
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Install Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Build APK
-        run: |
-          cd Dotkey
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: DotKey-APK
-          path: Dotkey/app/build/outputs/apk/debug/*.apk
+      - uses: actions/checkout@v4
